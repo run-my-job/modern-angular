@@ -3,15 +3,11 @@
 
 name: Angular Build
 
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+on: push
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout the source code
@@ -28,7 +24,7 @@ jobs:
         run: npm ci --legacy-peer-deps
 
       - name: Test
-        run: npm run test:coverage  
+        run: npm run test:coverage
 
       - name: Build
         run: npm run build
